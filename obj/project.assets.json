@@ -8,25 +8,25 @@
     "net9.0": []
   },
   "packageFolders": {
-    "/Users/joshhughes/.nuget/packages/": {}
+    "/home/josh/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/joshhughes/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
+      "projectUniqueName": "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
       "projectName": "AdventOfCode2026",
-      "projectPath": "/Users/joshhughes/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
-      "packagesPath": "/Users/joshhughes/.nuget/packages/",
-      "outputPath": "/Users/joshhughes/Repos/AdventOfCode2026/obj/",
+      "projectPath": "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
+      "packagesPath": "/home/josh/.nuget/packages/",
+      "outputPath": "/home/josh/Repos/AdventOfCode2026/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/joshhughes/.nuget/NuGet/NuGet.Config"
+        "/home/josh/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
       ],
       "sources": {
-        "/opt/homebrew/Cellar/dotnet/9.0.101/libexec/library-packs": {},
+        "/usr/lib64/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -45,7 +45,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.100"
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net9.0": {
@@ -61,12 +61,18 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.NETCore.App.Host.linux-x64",
+            "version": "[9.0.21, 9.0.21]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/opt/homebrew/Cellar/dotnet/9.0.101/libexec/sdk/9.0.101/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
