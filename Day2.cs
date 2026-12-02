@@ -1,5 +1,3 @@
-using System;
-
 namespace AdventOfCode2026;
 
 // https://adventofcode.com/2026/day/2

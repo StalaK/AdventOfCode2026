@@ -1,5 +1,3 @@
-using System;
-
 namespace AdventOfCode2026;
 
 // https://adventofcode.com/2026/day/1
@@ -8,9 +6,8 @@ public static class Day1
     public static void Run()
     {
         // Part 1
-        var idString = File.ReadAllLines("data/day1.txt");
-
-        var ids = idString.Select(i => int.Parse(i));
+        var ids = File.ReadAllLines("data/day1.txt")
+            .Select(i => int.Parse(i));
 
         var top3 = ids
             .GroupBy(i => i)
