@@ -1,10 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "B65L+sszOYQ=",
+  "dgSpecHash": "CdauaQnB1+c=",
   "success": true,
   "projectFilePath": "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
-  "expectedPackageFiles": [
-    "/home/josh/.nuget/packages/microsoft.netcore.app.host.linux-x64/9.0.21/microsoft.netcore.app.host.linux-x64.9.0.21.nupkg.sha512"
-  ],
+  "expectedPackageFiles": [],
   "logs": []
 }
