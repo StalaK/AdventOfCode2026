@@ -11,102 +11,78 @@ public static class Day3
         var squareCount = 0;
 
         // Part 1
-        // for (var row = 0; row < grid.Length; row++)
-        // {
-        //     var cells = grid[row].ToCharArray();
+        for (var row = 0; row < grid.Length; row++)
+        {
+            for(var cell = 0; cell < grid[row].Length; cell++)
+            {
+                if (!IsTree(cell, row, grid))
+                    continue;
 
-        //     for(var cell = 0; cell < cells.Length; cell++)
-        //     {
-        //         if (cells[cell] == '#')
-        //         {
-        //             //System.Console.WriteLine($"init @ ({row}, {cell})");
+                for (var checkCell = cell + 1; checkCell < grid[row].Length; checkCell++)
+                {
+                    if (!IsTree(checkCell, row, grid))
+                        continue;
 
-        //             for (var checkCell = cell + 1; checkCell < cells.Length; checkCell++)
-        //             {
-        //                 if (cells[checkCell] != '#')
-        //                     continue;
+                    var distance = checkCell - cell;
 
-        //                 var distance = checkCell - cell;
+                    if ((row + distance) < grid.Length
+                        && grid[row + distance][cell] == '#'
+                        && grid[row + distance][checkCell] == '#')
+                        squareCount++;
+                }
+            }
+        }
 
-        //                 // System.Console.WriteLine($"check square ({row}, {checkCell})");
-        //                 // System.Console.WriteLine($"check square ({row + distance}, {cell})");
-        //                 // System.Console.WriteLine($"check square ({row + distance}, {checkCell})\n");
-
-        //                 if ((row + distance) < grid.Length
-        //                     && grid[row + distance][cell] == '#'
-        //                     && grid[row + distance][checkCell] == '#')
-        //                 {
-        //                     System.Console.WriteLine($"FOUND! square start @ ({row}, {cell})\n");
-        //                     squareCount++;
-        //                 }
-        //             }
-
-        //         }
-        //     }
-        // }
+        Console.WriteLine($"Part 1 square count: {squareCount}");
+        squareCount = 0;
 
         // Part 2
         for (var row = 0; row < grid.Length; row++)
         {
-            var cells = grid[row].ToCharArray();
-
-            for(var cell = 0; cell < cells.Length; cell++)
+            for (var cell = 0; cell < grid[row].Length; cell++)
             {
-                if (cells[cell] != '#')
+                if (!IsTree(cell, row, grid))
                     continue;
-
-                System.Console.WriteLine($"\nStart: {cell}, {row}");
 
                 for (var checkRow = row; checkRow < grid.Length; checkRow++)
                 {
-                    for (var checkCell = 0; checkCell < cells.Length; checkCell++)
+                    for (var checkCell = 0; checkCell < grid[0].Length; checkCell++)
                     {
                         // Point 2
-                        if (grid[checkRow][checkCell] != '#' || (checkRow == row && checkCell <= cell))
+                        if (!IsTree(checkCell, checkRow, grid))
                             continue;
 
                         var hDistance = checkCell - cell;
                         var vDistance = checkRow - row;
-                        System.Console.WriteLine($"hd: {hDistance} -- vd: {vDistance}");
-                        System.Console.WriteLine($"2: {checkCell}, {checkRow}");
+
                         // Point 3
                         var x = cell + (vDistance * -1);
                         var y = row + hDistance ;
-                        System.Console.WriteLine($"3: {x}, {y}");
 
                         if (y <= row && x <= cell)
-                        continue;
+                            continue;
 
-                        if (x >= 0
-                            && y >= 0
-                            && x < cells.Length
-                            && y < grid.Length
-                            && grid[y][x] == '#')
+                        if (IsTree(x, y, grid))
                         {
-
                             // Point 4
                             x += hDistance;
                             y += vDistance;
-                            System.Console.WriteLine($"4: {x}, {y}");
 
-                            if (x >= 0
-                                && y >= 0
-                                && x < cells.Length
-                                && y < grid.Length
-                                && grid[y][x] == '#')
-                                {
-                                    System.Console.WriteLine($"{y} {row} {x} {cell}");
-                               
-                                        squareCount++;
-                                        System.Console.WriteLine("PLUS");
-                                    
-                                }
+                            if (IsTree(x, y, grid))
+                                squareCount++;
                         }
                     }
                 }
             }
         }
 
-        Console.WriteLine($"Square count: {squareCount}"); // 1785
+        Console.WriteLine($"Part 2 square count: {squareCount}"); // 1785
     }
+
+    private static bool IsTree(int x, int y, string[] grid) =>
+        x >= 0
+        && y >= 0
+        && x < grid[0].Length
+        && y < grid.Length
+        && grid[y][x] == '#';
 }
