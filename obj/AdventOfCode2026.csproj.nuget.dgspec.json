@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/joshhughes/Repos/AdventOfCode2026/AdventOfCode2026.csproj": {}
+    "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj": {}
   },
   "projects": {
-    "/Users/joshhughes/Repos/AdventOfCode2026/AdventOfCode2026.csproj": {
+    "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/joshhughes/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
+        "projectUniqueName": "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
         "projectName": "AdventOfCode2026",
-        "projectPath": "/Users/joshhughes/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
-        "packagesPath": "/Users/joshhughes/.nuget/packages/",
-        "outputPath": "/Users/joshhughes/Repos/AdventOfCode2026/obj/",
+        "projectPath": "/home/josh/Repos/AdventOfCode2026/AdventOfCode2026.csproj",
+        "packagesPath": "/home/josh/.nuget/packages/",
+        "outputPath": "/home/josh/Repos/AdventOfCode2026/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/joshhughes/.nuget/NuGet/NuGet.Config"
+          "/home/josh/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/joshhughes/Library/Application Support/dotnetup/dotnet/sdk/11.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/home/josh/.local/share/dotnetup/dotnet/sdk/11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.Extensions.Caching.Abstractions": "(,11.0.32767]",
