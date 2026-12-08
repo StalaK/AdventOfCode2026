@@ -11,63 +11,79 @@ public static class Day4
     {
         // Part 1
         var barcodes = File.ReadAllLines("data/day4.txt");
-
         var instructionCount = 0;
 
         foreach (var barcode in barcodes)
         {
-            Console.WriteLine($"\n** {barcode}");
-
-            if (OneInstruction(barcode))
+            if (barcode.All(x => x == barcode[0]) || (barcode.Contains('?') && COLOURS.Count(barcode.Contains) == 1))
             {
                 instructionCount++;
                 continue;
             }
 
-            for (var frame = 1; frame <= barcode.Length; frame++)
+            for (var i = 2; i <= barcode.Length; i++)
             {
-                var instructions = barcode[..frame];
-                var builder = new StringBuilder();
+                var groups = new Dictionary<int, List<char>>();
 
-                for (var i = 0; i < barcode.Length; i++)
+                for (var j = 0; j < barcode.Length; j++)
                 {
-                    builder.Append(instructions[i % instructions.Length]);
+                    var key = j % i;
+                    groups.TryAdd(key, []);
+                    groups[key].Add(barcode[j]);
                 }
 
-                Console.WriteLine(builder.ToString());
+                var found = true;
 
-                if (AreEqual(builder.ToString(), barcode))
+                foreach (var key in groups.Keys)
                 {
-                    Console.WriteLine($"** MATCH: {instructions}");
-                    instructionCount += instructions.Length;
+
+                    if (groups[key].Distinct().Count() != 1 && (groups[key].Distinct().Count() != 2 || !groups[key].Distinct().Contains('?')))
+                    {
+                        found = false;
+                        break;
+                    }
+                }
+
+                if (found)
+                {
+                    instructionCount += i;
                     break;
                 }
             }
         }
 
-        Console.WriteLine($"Total instruction count: {instructionCount}");
-    }
+        Console.WriteLine($"Part 1 total instruction count: {instructionCount}");
 
-    private static bool AreEqual(string recreation, string barcode)
-    {
-        for (var i = 0; i < recreation.Length; i++)
+        // Part 2
+        var bigBarcode = string.Join("", barcodes);
+
+        for (var i = 2; i <= bigBarcode.Length; i++)
         {
-            if (barcode[i] != '?' && recreation[i] != barcode[i])
-                return false;
+            var groups = new Dictionary<int, List<char>>();
 
-            var qCount = recreation.Count(c => c == '?');
-
-            for (var j = 0; j < qCount; j++)
+            for (var j = 0; j < bigBarcode.Length; j++)
             {
-                
+                var key = j % i;
+                groups.TryAdd(key, []);
+                groups[key].Add(bigBarcode[j]);
+            }
+
+            var found = true;
+
+            foreach (var key in groups.Keys)
+            {
+                if (groups[key].Distinct().Count() != 1 && (groups[key].Distinct().Count() != 2 || !groups[key].Distinct().Contains('?')))
+                {
+                    found = false;
+                    break;
+                }
+            }
+
+            if (found)
+            {
+                Console.WriteLine($"Part 2 total instruction count: {i}");
+                break;
             }
         }
-
-        return true;
     }
-
-    private static bool OneInstruction(string barcode) => AllQs(barcode) || AllButOneQ(barcode) || OnlyOneOtherChar(barcode);
-    private static bool AllQs(string barcode) => barcode.All(x => x == '?');
-    private static bool AllButOneQ(string barcode) => barcode.Count(x => x == '?') == barcode.Length - 1;
-    private static bool OnlyOneOtherChar(string barcode) => barcode.Contains('?') && COLOURS.Count(barcode.Contains) == 1;
 }
